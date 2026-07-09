@@ -88,7 +88,7 @@ function renderLeaderboard(tickers) {
       return `<div class="rank-row">
         <div class="rank-num">${i + 1}</div>
         <div class="rank-info">
-          <div class="tk">$${t.ticker}</div>
+          <div class="tk">$${esc(t.ticker)}</div>
           <div class="meta">${fmtNum(t.mention_count)} mentions · avg score ${fmtNum(t.avg_score)}</div>
           <div class="rank-bar">
             ${seg("pos", t.positive_pct)}${seg("neg", t.negative_pct)}${seg("neu", t.neutral_pct)}
@@ -96,7 +96,7 @@ function renderLeaderboard(tickers) {
         </div>
         <div class="rank-right">
           <div class="mentions">${fmtNum(t.mention_count)}🔥</div>
-          <span class="badge ${sClass(t.dominant_sentiment)}">${t.dominant_sentiment}</span>
+          <span class="badge ${sClass(t.dominant_sentiment)}">${esc(t.dominant_sentiment)}</span>
         </div>
       </div>`;
     })
@@ -108,9 +108,9 @@ async function loadExamples() {
   const data = await api("/api/examples");
   $("#examples").innerHTML = data.examples
     .map(
-      (ex) => `<div class="chip ${sClass(ex.expected)}" data-text="${encodeURIComponent(ex.title)}" data-flair="${ex.flair || ""}">
-        <div class="chip-flair">${ex.flair || "no flair"}</div>
-        <div class="chip-text">${ex.title}</div>
+      (ex) => `<div class="chip ${sClass(ex.expected)}" data-text="${encodeURIComponent(ex.title)}" data-flair="${esc(ex.flair || "")}">
+        <div class="chip-flair">${esc(ex.flair || "no flair")}</div>
+        <div class="chip-text">${esc(ex.title)}</div>
       </div>`
     )
     .join("");
@@ -144,14 +144,14 @@ async function runClassify() {
     const cls = sClass(r.sentiment);
     const method = r.method === "rules_based" ? "Rules-based (flair)" : "AI judge (LLM)";
     box.innerHTML = `
-      <div class="verdict ${cls}">${r.sentiment}<small>${r.confidence} confidence</small></div>
+      <div class="verdict ${cls}">${esc(r.sentiment)}<small>${esc(r.confidence)} confidence</small></div>
       <div class="result-meta">
         <div class="kv"><b>Method:</b> ${method}</div>
-        <div class="kv"><b>Ticker:</b> ${r.ticker ? "$" + r.ticker : "none detected"}</div>
+        <div class="kv"><b>Ticker:</b> ${r.ticker ? "$" + esc(r.ticker) : "none detected"}</div>
         <div class="kv"><span class="tag">${cls === "pos" ? "🚀 bullish" : cls === "neg" ? "💀 bearish" : "📰 neutral"}</span></div>
       </div>`;
   } catch (e) {
-    box.innerHTML = `<div class="error-note">${e.message}</div>`;
+    box.innerHTML = `<div class="error-note">${esc(e.message)}</div>`;
   } finally {
     $("#classify-btn").disabled = false;
   }
@@ -189,8 +189,8 @@ async function lookupStock(ticker) {
     box.innerHTML = `<div class="brick-card">
       <div class="stock-head">
         <div class="stock-name">
-          <h3>$${info.ticker}</h3>
-          <div class="sub">${info.name || ""} ${info.sector && info.sector !== "Unknown" ? "· " + info.sector : ""}</div>
+          <h3>$${esc(info.ticker)}</h3>
+          <div class="sub">${esc(info.name || "")} ${info.sector && info.sector !== "Unknown" ? "· " + esc(info.sector) : ""}</div>
         </div>
         <div class="price-block">
           <div class="price">$${fmtNum(info.current_price)}</div>
@@ -204,13 +204,13 @@ async function lookupStock(ticker) {
         <div class="cell"><div class="lbl">Prev Close</div><div class="val">$${fmtNum(info.previous_close)}</div></div>
       </div>
       ${data.history.length ? '<div class="chart-wrap"><canvas id="price-chart"></canvas></div>' : '<p class="src-note">No live price history available for this ticker.</p>'}
-      ${info.description ? `<p class="src-note">${info.description}</p>` : ""}
+      ${info.description ? `<p class="src-note">${esc(info.description)}</p>` : ""}
       <p class="src-note">Data source: ${info.source === "snapshot" ? "bundled snapshot (live lookup unavailable)" : "live via yfinance"}.</p>
     </div>`;
 
     if (data.history.length) drawChart(data.history, up);
   } catch (e) {
-    box.innerHTML = `<div class="error-note">${e.message}</div>`;
+    box.innerHTML = `<div class="error-note">${esc(e.message)}</div>`;
   }
 }
 
