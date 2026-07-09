@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brick Street Bets — Meme Stock Investigator</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%23e3000b'/><circle cx='30' cy='28' r='12' fill='%23ff5a5f'/><circle cx='70' cy='28' r='12' fill='%23ff5a5f'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="studs-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="brick-logo">
+      <div class="stud-row"><span></span><span></span><span></span><span></span></div>
+      <div class="logo-face">
+        <h1>BRICK&nbsp;STREET&nbsp;BETS</h1>
+        <p>Snap together the meme-stock hype • sentiment + live prices</p>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="floor">🏛️ Trading Floor</button>
+      <button class="tab" data-tab="leaderboard">🔥 Hot Stocks</button>
+      <button class="tab" data-tab="classifier">🧱 Classifier</button>
+      <button class="tab" data-tab="explorer">📈 Stock Explorer</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- TRADING FLOOR -->
+    <section class="panel active" id="floor">
+      <h2 class="section-title">The Trading Floor</h2>
+      <p class="section-sub">Sentiment across <b id="total-posts">…</b> real r/WallStreetBets posts.</p>
+      <div class="stat-row" id="sentiment-cards"></div>
+      <div class="brick-card sentiment-bar-card">
+        <h3>Overall Mood Bar</h3>
+        <div class="mood-bar" id="mood-bar"></div>
+        <div class="mood-legend">
+          <span><i class="dot pos"></i> Positive</span>
+          <span><i class="dot neg"></i> Negative</span>
+          <span><i class="dot neu"></i> Neutral</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOT STOCKS -->
+    <section class="panel" id="leaderboard">
+      <h2 class="section-title">Hot Stocks Leaderboard</h2>
+      <p class="section-sub">Most-mentioned tickers, ranked by hype. Sentiment bars show the crowd's lean.</p>
+      <div id="leaderboard-list" class="leaderboard"></div>
+    </section>
+
+    <!-- CLASSIFIER -->
+    <section class="panel" id="classifier">
+      <h2 class="section-title">Sentiment Classifier</h2>
+      <p class="section-sub">Drop in a WSB post and let the model call it — Positive, Negative, or Neutral.</p>
+      <div class="brick-card classifier-card">
+        <label class="field-label">Post text</label>
+        <textarea id="post-text" rows="3" placeholder="e.g. Threw my entire Roth IRA into SpaceX at 211 🚀"></textarea>
+        <div class="classify-controls">
+          <div class="flair-field">
+            <label class="field-label">Flair</label>
+            <select id="post-flair">
+              <option value="">— none —</option>
+              <option value="Gain">Gain</option>
+              <option value="Loss">Loss</option>
+              <option value="YOLO">YOLO</option>
+              <option value="News">News</option>
+              <option value="DD">DD</option>
+              <option value="Discussion">Discussion</option>
+              <option value="Meme">Meme</option>
+            </select>
+          </div>
+          <button class="brick-btn red" id="classify-btn">Classify it →</button>
+        </div>
+        <p class="hint">Tip: <b>Gain</b>/<b>Loss</b> flairs are instant rules-based calls; the rest use the AI judge.</p>
+      </div>
+
+      <h3 class="mini-title">Try a real post</h3>
+      <div id="examples" class="example-chips"></div>
+
+      <div id="classify-result" class="brick-card result-card hidden"></div>
+    </section>
+
+    <!-- STOCK EXPLORER -->
+    <section class="panel" id="explorer">
+      <h2 class="section-title">Stock Explorer</h2>
+      <p class="section-sub">Pull live prices and history for any ticker (yfinance).</p>
+      <div class="brick-card explorer-controls">
+        <div class="explorer-input">
+          <input id="ticker-input" type="text" placeholder="Ticker e.g. MSFT" />
+          <button class="brick-btn blue" id="lookup-btn">Look up</button>
+        </div>
+        <div id="quick-tickers" class="quick-tickers"></div>
+      </div>
+      <div id="stock-result"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="stud-row small"><span></span><span></span><span></span></div>
+    <p>Built from Inspirit AI's Meme Stock Investigator bundle • sentiment via AI, prices via yfinance • not financial advice</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

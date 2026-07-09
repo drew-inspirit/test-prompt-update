@@ -1,0 +1,14 @@
+openai
+pandas
+yfinance
+tqdm
+huggingface_hub
+fastapi
+gunicorn
+huggingface_hub
+openai
+pandas
+pydantic
+tqdm
+uvicorn
+yfinance
